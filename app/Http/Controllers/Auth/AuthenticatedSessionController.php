@@ -17,6 +17,10 @@ class AuthenticatedSessionController extends Controller
     public function create(): View
     {
         return view('auth.login');
+
+        return redirect()->intended(
+            $request->user()->isAdmin() ? route('admin.dashboard') : route('dashboard')
+        );
     }
 
     /**

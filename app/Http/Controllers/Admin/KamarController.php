@@ -13,8 +13,8 @@ class KamarController extends Controller
     public function index(Request $request)
     {
         $kamars = Kamar::query()
-            ->when($request->search, fn ($q, $s) => $q->where('nomor', 'like', "%{$s}%"))
-            ->when($request->status, fn ($q, $s) => $q->where('status', $s))
+            ->when($request->search, fn($q, $s) => $q->where('nomor', 'like', "%{$s}%"))
+            ->when($request->status, fn($q, $s) => $q->where('status', $s))
             ->latest()
             ->paginate(10)
             ->withQueryString();
@@ -64,6 +64,10 @@ class KamarController extends Controller
 
     public function destroy(Kamar $kamar)
     {
+        if ($kamar->sewas()->exists()) {
+            return back()->with('error', 'Kamar tidak bisa dihapus karena punya riwayat sewa.');
+        }
+
         if ($kamar->foto) {
             Storage::disk('public')->delete($kamar->foto);
         }

@@ -19,6 +19,9 @@
                         <x-nav-link :href="route('admin.kamar.index')" :active="request()->routeIs('admin.kamar.*')">
                             {{ __('Kamar') }}
                         </x-nav-link>
+                        <x-nav-link :href="route('admin.sewa.index')" :active="request()->routeIs('admin.sewa.*')">
+                            {{ __('Sewa') }}
+                        </x-nav-link>
                     @else
                         <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                             {{ __('Dashboard') }}
@@ -82,6 +85,9 @@
                 </x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('admin.kamar.index')" :active="request()->routeIs('admin.kamar.*')">
                     {{ __('Kamar') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.sewa.index')" :active="request()->routeIs('admin.sewa.*')">
+                    {{ __('Sewa') }}
                 </x-responsive-nav-link>
             @else
                 <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">

@@ -2,8 +2,8 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">Data Kamar</h2>
-            <a href="{{ route('admin.kamar.create') }}"
-               class="px-4 py-2 bg-gray-800 text-white text-sm rounded-md">+ Tambah Kamar</a>
+            <a href="{{ route('admin.kamar.create') }}" class="px-4 py-2 bg-gray-800 text-white text-sm rounded-md">+
+                Tambah Kamar</a>
         </div>
     </x-slot>
 
@@ -14,9 +14,13 @@
                 <div class="mb-4 p-3 bg-green-100 text-green-800 rounded">{{ session('success') }}</div>
             @endif
 
+            @if (session('error'))
+                <div class="mb-4 p-3 bg-red-100 text-red-800 rounded">{{ session('error') }}</div>
+            @endif
+
             <form method="GET" class="mb-4 flex gap-2">
-                <input type="text" name="search" value="{{ request('search') }}"
-                       placeholder="Cari nomor kamar..." class="border-gray-300 rounded-md text-sm">
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nomor kamar..."
+                    class="border-gray-300 rounded-md text-sm">
                 <select name="status" class="border-gray-300 rounded-md text-sm">
                     <option value="">Semua status</option>
                     @foreach (\App\Models\Kamar::STATUS as $s)
@@ -43,7 +47,8 @@
                             <tr class="border-t">
                                 <td class="p-3">
                                     @if ($kamar->foto)
-                                        <img src="{{ $kamar->foto_url }}" class="w-16 h-12 object-cover rounded" alt="">
+                                        <img src="{{ $kamar->foto_url }}" class="w-16 h-12 object-cover rounded"
+                                            alt="">
                                     @else
                                         <span class="text-gray-400">-</span>
                                     @endif
@@ -62,14 +67,16 @@
                                 <td class="p-3 flex gap-3">
                                     <a href="{{ route('admin.kamar.edit', $kamar) }}" class="text-indigo-600">Edit</a>
                                     <form method="POST" action="{{ route('admin.kamar.destroy', $kamar) }}"
-                                          onsubmit="return confirm('Hapus kamar ini?')">
+                                        onsubmit="return confirm('Hapus kamar ini?')">
                                         @csrf @method('DELETE')
                                         <button class="text-red-600">Hapus</button>
                                     </form>
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="6" class="p-6 text-center text-gray-500">Belum ada kamar.</td></tr>
+                            <tr>
+                                <td colspan="6" class="p-6 text-center text-gray-500">Belum ada kamar.</td>
+                            </tr>
                         @endforelse
                     </tbody>
                 </table>

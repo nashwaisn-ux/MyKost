@@ -24,13 +24,13 @@
 <div class="mt-4">
     <x-input-label for="fasilitas" value="Fasilitas" />
     <textarea id="fasilitas" name="fasilitas" rows="3"
-        class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">{{ old('fasilitas', $kamar->fasilitas ?? '') }}</textarea>
+        class="mt-1 block w-full border-stone-300 rounded-lg shadow-sm">{{ old('fasilitas', $kamar->fasilitas ?? '') }}</textarea>
     <x-input-error :messages="$errors->get('fasilitas')" class="mt-2" />
 </div>
 
 <div class="mt-4">
     <x-input-label for="status" value="Status" />
-    <select id="status" name="status" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+    <select id="status" name="status" class="mt-1 block w-full border-stone-300 rounded-lg shadow-sm">
         @foreach (\App\Models\Kamar::STATUS as $s)
             <option value="{{ $s }}" @selected(old('status', $kamar->status ?? 'kosong') === $s)>
                 {{ ucfirst($s) }}
@@ -51,5 +51,5 @@
 
 <div class="mt-6 flex items-center gap-3">
     <x-primary-button>Simpan</x-primary-button>
-    <a href="{{ route('admin.kamar.index') }}" class="text-sm text-gray-600 underline">Batal</a>
+    <a href="{{ route('admin.kamar.index') }}" class="text-sm text-stone-600 underline">Batal</a>
 </div>

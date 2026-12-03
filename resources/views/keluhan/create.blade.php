@@ -1,11 +1,11 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Kirim Keluhan</h2>
+        <h2 class="font-semibold text-xl text-stone-800 leading-tight">Kirim Keluhan</h2>
     </x-slot>
 
     <div class="py-8">
-        <div class="max-w-2xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white p-6 shadow sm:rounded-lg">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white p-6 border border-stone-200 shadow-sm rounded-xl">
                 <form method="POST" action="{{ route('keluhan.store') }}" enctype="multipart/form-data">
                     @csrf
 
@@ -19,7 +19,7 @@
                     <div class="mt-4">
                         <x-input-label for="deskripsi" value="Deskripsi" />
                         <textarea id="deskripsi" name="deskripsi" rows="4" required
-                            class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">{{ old('deskripsi') }}</textarea>
+                            class="mt-1 block w-full border-stone-300 rounded-lg shadow-sm">{{ old('deskripsi') }}</textarea>
                         <x-input-error :messages="$errors->get('deskripsi')" class="mt-2" />
                     </div>
 
@@ -31,7 +31,7 @@
 
                     <div class="mt-6 flex items-center gap-3">
                         <x-primary-button>Kirim</x-primary-button>
-                        <a href="{{ route('keluhan.index') }}" class="text-sm text-gray-600 underline">Batal</a>
+                        <a href="{{ route('keluhan.index') }}" class="text-sm text-stone-600 underline">Batal</a>
                     </div>
                 </form>
             </div>

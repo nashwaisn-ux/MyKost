@@ -1,26 +1,26 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Keluhan Penghuni</h2>
+        <h2 class="font-semibold text-xl text-stone-800 leading-tight">Keluhan Penghuni</h2>
     </x-slot>
 
     <div class="py-8">
-        <div class="max-w-6xl mx-auto sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
             <div id="ajax-notice" class="hidden mb-4 p-3 rounded"></div>
 
             <form method="GET" class="mb-4 flex gap-2">
-                <select name="status" class="border-gray-300 rounded-md text-sm">
+                <select name="status" class="border-stone-300 rounded-lg text-sm">
                     <option value="">Semua status</option>
                     @foreach (\App\Models\Keluhan::STATUS as $s)
                         <option value="{{ $s }}" @selected(request('status') === $s)>{{ ucfirst($s) }}</option>
                     @endforeach
                 </select>
-                <button class="px-3 py-2 bg-gray-200 rounded-md text-sm">Filter</button>
+                <button class="px-3 py-2 bg-white border border-stone-300 hover:bg-stone-50 font-medium rounded-lg text-sm shadow-sm">Filter</button>
             </form>
 
-            <div class="bg-white shadow sm:rounded-lg overflow-x-auto">
+            <div class="bg-white border border-stone-200 shadow-sm rounded-xl overflow-x-auto">
                 <table class="min-w-full text-sm">
-                    <thead class="bg-gray-50 text-left">
+                    <thead class="bg-stone-50 text-left text-xs uppercase tracking-wide text-stone-500">
                         <tr>
                             <th class="p-3">Tanggal</th>
                             <th class="p-3">Penghuni</th>
@@ -38,7 +38,7 @@
                                 <td class="p-3">{{ $keluhan->kamar->nomor }}</td>
                                 <td class="p-3">{{ $keluhan->judul }}</td>
                                 <td class="p-3">
-                                    <select class="status-select border-gray-300 rounded-md text-sm py-1"
+                                    <select class="status-select border-stone-300 rounded-lg text-sm py-1"
                                             data-url="{{ route('admin.keluhan.status', $keluhan) }}"
                                             data-current="{{ $keluhan->status }}">
                                         @foreach (\App\Models\Keluhan::STATUS as $s)
@@ -49,11 +49,11 @@
                                     </select>
                                 </td>
                                 <td class="p-3">
-                                    <a href="{{ route('admin.keluhan.show', $keluhan) }}" class="text-indigo-600">Detail</a>
+                                    <a href="{{ route('admin.keluhan.show', $keluhan) }}" class="text-brand-600">Detail</a>
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="6" class="p-6 text-center text-gray-500">Belum ada keluhan.</td></tr>
+                            <tr><td colspan="6" class="p-6 text-center text-stone-500">Belum ada keluhan.</td></tr>
                         @endforelse
                     </tbody>
                 </table>

@@ -1,18 +1,18 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Buat Tagihan</h2>
+        <h2 class="font-semibold text-xl text-stone-800 leading-tight">Buat Tagihan</h2>
     </x-slot>
 
     <div class="py-8">
-        <div class="max-w-2xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white p-6 shadow sm:rounded-lg">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white p-6 border border-stone-200 shadow-sm rounded-xl">
                 <form method="POST" action="{{ route('admin.tagihan.store') }}">
                     @csrf
 
                     <div>
                         <x-input-label for="sewa_id" value="Sewa Aktif (Penghuni - Kamar)" />
                         <select id="sewa_id" name="sewa_id" required
-                                class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"
+                                class="mt-1 block w-full border-stone-300 rounded-lg shadow-sm"
                                 onchange="document.getElementById('jumlah').value = this.selectedOptions[0].dataset.harga || ''">
                             <option value="">-- Pilih sewa --</option>
                             @foreach ($sewas as $s)
@@ -48,7 +48,7 @@
 
                     <div class="mt-6 flex items-center gap-3">
                         <x-primary-button>Simpan</x-primary-button>
-                        <a href="{{ route('admin.tagihan.index') }}" class="text-sm text-gray-600 underline">Batal</a>
+                        <a href="{{ route('admin.tagihan.index') }}" class="text-sm text-stone-600 underline">Batal</a>
                     </div>
                 </form>
             </div>

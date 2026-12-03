@@ -1,17 +1,17 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Check-in Penghuni</h2>
+        <h2 class="font-semibold text-xl text-stone-800 leading-tight">Check-in Penghuni</h2>
     </x-slot>
 
     <div class="py-8">
-        <div class="max-w-2xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white p-6 shadow sm:rounded-lg">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white p-6 border border-stone-200 shadow-sm rounded-xl">
                 <form method="POST" action="{{ route('admin.sewa.store') }}">
                     @csrf
 
                     <div>
                         <x-input-label for="user_id" value="Penghuni" />
-                        <select id="user_id" name="user_id" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" required>
+                        <select id="user_id" name="user_id" class="mt-1 block w-full border-stone-300 rounded-lg shadow-sm" required>
                             <option value="">-- Pilih penghuni --</option>
                             @foreach ($penghuni as $p)
                                 <option value="{{ $p->id }}" @selected(old('user_id') == $p->id)>
@@ -24,7 +24,7 @@
 
                     <div class="mt-4">
                         <x-input-label for="kamar_id" value="Kamar (yang kosong)" />
-                        <select id="kamar_id" name="kamar_id" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" required>
+                        <select id="kamar_id" name="kamar_id" class="mt-1 block w-full border-stone-300 rounded-lg shadow-sm" required>
                             <option value="">-- Pilih kamar --</option>
                             @foreach ($kamars as $k)
                                 <option value="{{ $k->id }}" @selected(old('kamar_id') == $k->id)>
@@ -44,7 +44,7 @@
 
                     <div class="mt-6 flex items-center gap-3">
                         <x-primary-button>Check-in</x-primary-button>
-                        <a href="{{ route('admin.sewa.index') }}" class="text-sm text-gray-600 underline">Batal</a>
+                        <a href="{{ route('admin.sewa.index') }}" class="text-sm text-stone-600 underline">Batal</a>
                     </div>
                 </form>
             </div>

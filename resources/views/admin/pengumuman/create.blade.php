@@ -1,11 +1,11 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Buat Pengumuman</h2>
+        <h2 class="font-semibold text-xl text-stone-800 leading-tight">Buat Pengumuman</h2>
     </x-slot>
 
     <div class="py-8">
-        <div class="max-w-2xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white p-6 shadow sm:rounded-lg">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white p-6 border border-stone-200 shadow-sm rounded-xl">
                 <form method="POST" action="{{ route('admin.pengumuman.store') }}">
                     @include('admin.pengumuman._form')
                 </form>

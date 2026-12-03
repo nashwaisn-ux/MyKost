@@ -41,4 +41,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Sewa::class);
     }
+
+    public function keluhans(): HasMany
+    {
+        return $this->hasMany(Keluhan::class);
+    }
 }

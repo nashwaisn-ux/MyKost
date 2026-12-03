@@ -25,12 +25,18 @@
                         <x-nav-link :href="route('admin.tagihan.index')" :active="request()->routeIs('admin.tagihan.*')">
                             {{ __('Tagihan') }}
                         </x-nav-link>
+                        <x-nav-link :href="route('admin.keluhan.index')" :active="request()->routeIs('admin.keluhan.*')">
+                            {{ __('Keluhan') }}
+                        </x-nav-link>
                     @else
                         <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                             {{ __('Dashboard') }}
                         </x-nav-link>
                         <x-nav-link :href="route('tagihan.index')" :active="request()->routeIs('tagihan.*')">
                             {{ __('Tagihan') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('keluhan.index')" :active="request()->routeIs('keluhan.*')">
+                            {{ __('Keluhan') }}
                         </x-nav-link>
                     @endif
                 </div>
@@ -105,12 +111,18 @@
                 <x-responsive-nav-link :href="route('admin.tagihan.index')" :active="request()->routeIs('admin.tagihan.*')">
                     {{ __('Tagihan') }}
                 </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.keluhan.index')" :active="request()->routeIs('admin.keluhan.*')">
+                    {{ __('Keluhan') }}
+                </x-responsive-nav-link>
             @else
                 <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                     {{ __('Dashboard') }}
                 </x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('tagihan.index')" :active="request()->routeIs('tagihan.*')">
                     {{ __('Tagihan') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('keluhan.index')" :active="request()->routeIs('keluhan.*')">
+                    {{ __('Keluhan') }}
                 </x-responsive-nav-link>
             @endif
         </div>

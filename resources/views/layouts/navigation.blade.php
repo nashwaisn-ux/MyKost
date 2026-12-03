@@ -28,6 +28,9 @@
                         <x-nav-link :href="route('admin.keluhan.index')" :active="request()->routeIs('admin.keluhan.*')">
                             {{ __('Keluhan') }}
                         </x-nav-link>
+                        <x-nav-link :href="route('admin.pengumuman.index')" :active="request()->routeIs('admin.pengumuman.*')">
+                            {{ __('Pengumuman') }}
+                        </x-nav-link>
                     @else
                         <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                             {{ __('Dashboard') }}
@@ -113,6 +116,9 @@
                 </x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('admin.keluhan.index')" :active="request()->routeIs('admin.keluhan.*')">
                     {{ __('Keluhan') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.pengumuman.index')" :active="request()->routeIs('admin.pengumuman.*')">
+                    {{ __('Pengumuman') }}
                 </x-responsive-nav-link>
             @else
                 <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">

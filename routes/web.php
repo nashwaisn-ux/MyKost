@@ -9,6 +9,9 @@ use App\Http\Controllers\KeluhanSayaController;
 use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TagihanSayaController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\PengumumanController;
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,6 +19,7 @@ use Illuminate\Support\Facades\Route;
 | Halaman awal: arahkan sesuai status login dan role
 |--------------------------------------------------------------------------
 */
+
 Route::get('/', function () {
     if (auth()->check()) {
         return auth()->user()->isAdmin()
@@ -32,7 +36,7 @@ Route::get('/', function () {
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/dashboard', fn () => view('admin.dashboard'))->name('dashboard');
+    Route::get('/dashboard', AdminDashboardController::class)->name('dashboard');
 
     // Kamar
     Route::resource('kamar', KamarController::class)->except('show');
@@ -51,6 +55,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('keluhan/{keluhan}', [KeluhanController::class, 'show'])->name('keluhan.show');
     Route::patch('keluhan/{keluhan}/status', [KeluhanController::class, 'updateStatus'])->name('keluhan.status');
     Route::patch('keluhan/{keluhan}/tanggapan', [KeluhanController::class, 'tanggapi'])->name('keluhan.tanggapi');
+
+    // Pengumuman
+    Route::resource('pengumuman', PengumumanController::class)->except('show');
 });
 
 /*
@@ -59,7 +66,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth', 'role:penghuni'])->group(function () {
-    Route::get('/dashboard', fn () => view('dashboard'))->name('dashboard');
+    Route::get('/dashboard', DashboardController::class)->name('dashboard');
 
     // Tagihan saya dan upload bukti bayar
     Route::get('/tagihan', [TagihanSayaController::class, 'index'])->name('tagihan.index');

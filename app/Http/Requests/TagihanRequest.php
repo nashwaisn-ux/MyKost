@@ -38,6 +38,7 @@ class TagihanRequest extends FormRequest
         return [
             'sewa_id.exists' => 'Sewa tidak valid atau sudah selesai.',
             'periode.unique' => 'Tagihan untuk periode ini sudah ada.',
+            'jatuh_tempo.after_or_equal' => 'Tanggal jatuh tempo tidak boleh sebelum periode tagihan.',
         ];
     }
 }

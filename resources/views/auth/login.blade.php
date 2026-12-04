@@ -2,7 +2,7 @@
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
-    <form method="POST" action="{{ route('login') }}">
+    <form method="POST" action="{{ route('login') }}" novalidate>
         @csrf
 
         <!-- Email Address -->
@@ -23,7 +23,7 @@
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
-                <!-- Remember Me + Forgot password -->
+        <!-- Remember Me + Forgot password (sebaris, di bawah password) -->
         <div class="mt-4 flex items-center justify-between">
             <label for="remember_me" class="inline-flex items-center">
                 <input id="remember_me" type="checkbox" class="rounded border-stone-300 text-brand-600 shadow-sm focus:ring-brand-500" name="remember">

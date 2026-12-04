@@ -8,14 +8,19 @@
 
             <div id="ajax-notice" class="hidden mb-4 p-3 rounded"></div>
 
-            <form method="GET" class="mb-4 flex gap-2">
+            <form method="GET" class="mb-4 flex flex-wrap gap-2">
+                <input type="search" name="q" value="{{ request('q') }}" placeholder="Cari nama penghuni"
+                       class="border-stone-300 rounded-lg text-sm w-full sm:w-64">
                 <select name="status" class="border-stone-300 rounded-lg text-sm">
                     <option value="">Semua status</option>
                     @foreach (\App\Models\Keluhan::STATUS as $s)
                         <option value="{{ $s }}" @selected(request('status') === $s)>{{ ucfirst($s) }}</option>
                     @endforeach
                 </select>
-                <button class="px-3 py-2 bg-white border border-stone-300 hover:bg-stone-50 font-medium rounded-lg text-sm shadow-sm">Filter</button>
+                <button class="px-3 py-2 bg-white border border-stone-300 hover:bg-stone-50 font-medium rounded-lg text-sm shadow-sm">Cari</button>
+                @if (request()->hasAny(['q', 'status']))
+                    <a href="{{ url()->current() }}" class="px-3 py-2 text-sm text-stone-500 underline">Reset</a>
+                @endif
             </form>
 
             <div class="bg-white border border-stone-200 shadow-sm rounded-xl overflow-x-auto">
@@ -53,7 +58,7 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="6" class="p-6 text-center text-stone-500">Belum ada keluhan.</td></tr>
+                            <tr><td colspan="6" class="p-6 text-center text-stone-500">{{ request()->hasAny(['q', 'status']) ? 'Tidak ada keluhan yang cocok.' : 'Belum ada keluhan.' }}</td></tr>
                         @endforelse
                     </tbody>
                 </table>

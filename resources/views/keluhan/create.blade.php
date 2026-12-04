@@ -6,7 +6,7 @@
     <div class="py-8">
         <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-white p-6 border border-stone-200 shadow-sm rounded-xl">
-                <form method="POST" action="{{ route('keluhan.store') }}" enctype="multipart/form-data">
+                <form method="POST" action="{{ route('keluhan.store') }}" enctype="multipart/form-data" novalidate>
                     @csrf
 
                     <div>
@@ -24,8 +24,8 @@
                     </div>
 
                     <div class="mt-4">
-                        <x-input-label for="foto" value="Foto (opsional, maks 2 MB)" />
-                        <input id="foto" type="file" name="foto" accept="image/*" class="mt-1 block w-full text-sm">
+                        <x-input-label for="foto" value="Foto (JPG/PNG, wajib, maks 2 MB)" />
+                        <input id="foto" type="file" name="foto" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required class="mt-1 block w-full text-sm">
                         <x-input-error :messages="$errors->get('foto')" class="mt-2" />
                     </div>
 

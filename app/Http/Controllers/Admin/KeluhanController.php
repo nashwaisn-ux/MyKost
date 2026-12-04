@@ -12,6 +12,7 @@ class KeluhanController extends Controller
     public function index(Request $request)
     {
         $keluhans = Keluhan::with(['user', 'kamar'])
+            ->when($request->q, fn ($q, $cari) => $q->whereHas('user', fn ($u) => $u->where('name', 'like', "%{$cari}%")))
             ->when($request->status, fn ($q, $s) => $q->where('status', $s))
             ->latest()
             ->paginate(10)

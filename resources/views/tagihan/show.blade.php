@@ -34,9 +34,9 @@
                         </div>
 
                         <div class="mt-4">
-                            <x-input-label for="bukti_transfer" value="Bukti (JPG/PNG/PDF, maks 2 MB)" />
+                            <x-input-label for="bukti_transfer" value="Bukti transfer (JPG/PNG, maks 2 MB)" />
                             <input id="bukti_transfer" type="file" name="bukti_transfer"
-                                   accept=".jpg,.jpeg,.png,.pdf" class="mt-1 block w-full text-sm">
+                                   accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="mt-1 block w-full text-sm">
                             <x-input-error :messages="$errors->get('bukti_transfer')" class="mt-2" />
                         </div>
 

@@ -16,15 +16,17 @@ class KeluhanRequest extends FormRequest
         return [
             'judul'     => ['required', 'string', 'max:100'],
             'deskripsi' => ['required', 'string', 'max:2000'],
-            'foto'      => ['nullable', 'image', 'max:2048'],
+            'foto'      => ['required', 'image', 'mimes:jpg,jpeg,png', 'max:2048'],
         ];
     }
 
     public function messages(): array
     {
         return [
-            'foto.image' => 'File harus berupa gambar (jpg, png, dll).',
-            'foto.max'   => 'Ukuran foto maksimal 2 MB.',
+            'foto.required' => 'Foto keluhan wajib diunggah.',
+            'foto.image'    => 'Foto harus berupa gambar (JPG atau PNG), file lain tidak diterima.',
+            'foto.mimes'    => 'Foto harus berupa gambar (JPG atau PNG), file lain tidak diterima.',
+            'foto.max'      => 'Ukuran foto maksimal 2 MB.',
         ];
     }
 }

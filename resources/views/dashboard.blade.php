@@ -115,12 +115,10 @@
             @endif
 
             {{-- 3. Aksi cepat --}}
-            <section class="grid grid-cols-3 gap-3">
+            <section class="grid grid-cols-1 gap-3">
                 @php
                     $aksi = [
-                        ['label' => 'Bayar', 'icon' => 'banknotes', 'href' => $utama ? route('tagihan.show', $utama) : route('tagihan.index')],
                         ['label' => 'Kirim keluhan', 'icon' => 'plus', 'href' => route('keluhan.create')],
-                        ['label' => 'Riwayat tagihan', 'icon' => 'clock', 'href' => route('tagihan.index')],
                     ];
                 @endphp
                 @foreach ($aksi as $a)

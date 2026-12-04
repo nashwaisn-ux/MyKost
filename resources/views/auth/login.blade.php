@@ -44,4 +44,11 @@
             </x-primary-button>
         </div>
     </form>
+
+    @if (Route::has('register'))
+        <p class="mt-6 border-t border-stone-100 pt-5 text-center text-sm text-stone-600">
+            Penghuni baru?
+            <a href="{{ route('register') }}" class="font-semibold text-brand-700 hover:text-brand-800 underline">Buat akun</a>
+        </p>
+    @endif
 </x-guest-layout>

@@ -16,6 +16,10 @@ class SewaController extends Controller
     {
         $sewas = Sewa::with(['user', 'kamar']) // eager loading, hindari N+1
             ->when($request->status, fn ($q, $s) => $q->where('status', $s))
+            ->when($request->q, fn ($q, $cari) => $q->where(function ($q) use ($cari) {
+                $q->whereHas('user', fn ($u) => $u->where('name', 'like', "%{$cari}%"))
+                  ->orWhereHas('kamar', fn ($k) => $k->where('nomor', 'like', "%{$cari}%"));
+            }))
             ->latest()
             ->paginate(10)
             ->withQueryString();

@@ -14,13 +14,18 @@
                 <div class="mb-4 p-3 bg-green-100 text-green-800 rounded-lg">{{ session('success') }}</div>
             @endif
 
-            <form method="GET" class="mb-4 flex gap-2">
+            <form method="GET" class="mb-4 flex flex-wrap gap-2">
+                <input type="search" name="q" value="{{ request('q') }}" placeholder="Cari nama penghuni / no. kamar"
+                       class="border-stone-300 rounded-lg text-sm w-full sm:w-64">
                 <select name="status" class="border-stone-300 rounded-lg text-sm">
                     <option value="">Semua status</option>
                     <option value="aktif" @selected(request('status') === 'aktif')>Aktif</option>
                     <option value="selesai" @selected(request('status') === 'selesai')>Selesai</option>
                 </select>
-                <button class="px-3 py-2 bg-white border border-stone-300 hover:bg-stone-50 font-medium rounded-lg text-sm shadow-sm">Filter</button>
+                <button class="px-3 py-2 bg-white border border-stone-300 hover:bg-stone-50 font-medium rounded-lg text-sm shadow-sm">Cari</button>
+                @if (request()->hasAny(['q', 'status']))
+                    <a href="{{ url()->current() }}" class="px-3 py-2 text-sm text-stone-500 underline">Reset</a>
+                @endif
             </form>
 
             <div class="bg-white border border-stone-200 shadow-sm rounded-xl overflow-x-auto">

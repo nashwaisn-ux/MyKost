@@ -14,6 +14,7 @@ class TagihanController extends Controller
     {
         $tagihans = Tagihan::with(['sewa.user', 'sewa.kamar'])
             ->when($request->status, fn ($q, $s) => $q->where('status', $s))
+            ->when($request->q, fn ($q, $cari) => $q->whereHas('sewa.user', fn ($u) => $u->where('name', 'like', "%{$cari}%")))
             ->latest('periode')
             ->paginate(10)
             ->withQueryString();

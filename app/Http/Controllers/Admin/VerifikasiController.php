@@ -16,6 +16,7 @@ class VerifikasiController extends Controller
         DB::transaction(function () use ($pembayaran) {
             $pembayaran->update(['status' => 'diterima']);
             $pembayaran->tagihan()->update(['status' => 'lunas']);
+            $pembayaran->tagihan->sewa->user->notify(new \App\Notifications\PembayaranDiverifikasi($pembayaran->fresh()));
         });
 
         return back()->with('success', 'Pembayaran diterima, tagihan lunas.');
@@ -32,6 +33,7 @@ class VerifikasiController extends Controller
         DB::transaction(function () use ($pembayaran, $data) {
             $pembayaran->update(['status' => 'ditolak', 'catatan' => $data['catatan']]);
             $pembayaran->tagihan()->update(['status' => 'belum']);
+            $pembayaran->tagihan->sewa->user->notify(new \App\Notifications\PembayaranDiverifikasi($pembayaran->fresh()));
         });
 
         return back()->with('success', 'Pembayaran ditolak.');
